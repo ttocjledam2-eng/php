@@ -19,9 +19,9 @@ use App\Classes\SuperUser;
 
 echo "<h2>Обычные пользователи:</h2>";
 
-$user1 = new User('Иван', 'ivan123', 'pass123');
-$user2 = new User('Мария', 'masha', 'pass456');
-$user3 = new User('Петр', 'petr', 'pass789');
+$user1 = new User('Кевин', 'kevin2', 'dramaqueen');
+$user2 = new User('Нил', 'neil10', 'imfine');
+$user3 = new User('Эндрю', 'andrew3', '12345678');
 
 $user1->showInfo();
 $user2->showInfo();
@@ -29,7 +29,7 @@ $user3->showInfo();
 
 echo "<h2>Супер-пользователь:</h2>";
 
-$superUser = new SuperUser('Вера', 'admin', 'superpass', 'Администратор');
+$superUser = new SuperUser('Таня', 'admin', 'secret', 'Администратор');
 $superUser->showInfo();
 
 ?>
