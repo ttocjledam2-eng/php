@@ -1,12 +1,27 @@
 <?php
-// Код для всех страниц - вывод информации о посещенных страницах
+declare(strict_types=1);
 
-/*
-ЗАДАНИЕ 2
-- В случае сохранения данных 
-	- в массив, проверьте, существует ли он в сессии
-	- в строку, преобразуйте её в массив
-- Выводите в цикле список всех посещённых пользователем страниц
+/**
+ * Выводит список всех посещённых пользователем страниц.
+ * Проверяет наличие массива в сессии и проходит по нему циклом.
+ *
+ * @return void
+ */
+function renderVisitedPages(): void
+{
+    echo '<h2>Список посещённых страниц</h2>';
+    echo '<ul>';
 
-*/
+    if (isset($_SESSION['visited_pages']) && is_array($_SESSION['visited_pages'])) {
+        foreach ($_SESSION['visited_pages'] as $page) {
+            echo '<li>' . htmlspecialchars((string) $page, ENT_QUOTES, 'UTF-8') . '</li>';
+        }
+    } else {
+        echo '<li>Пока нет посещённых страниц</li>';
+    }
+
+    echo '</ul>';
+}
+
+renderVisitedPages();
 ?>
