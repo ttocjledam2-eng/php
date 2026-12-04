@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-define('DB_NAME', 'limon123_gbook');
-define('DB_USER', 'limon123');
-define('DB_PASSWORD', 'мойСекретныйПароль123');
-define('DB_HOST', 'localhost');
-define('DB_CHARSET', 'utf8mb4');
+const DB_NAME     = 'your_db_name';
+const DB_USER     = 'your_db_user';
+const DB_PASSWORD = 'your_db_password';
+const DB_HOST     = 'localhost';
+const DB_CHARSET  = 'utf8mb4';
