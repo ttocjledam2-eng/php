@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/* ЗАДАНИЕ 1 */
 require_once __DIR__ . '/config.php';
 
 $link = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
@@ -11,6 +10,13 @@ if (!$link) {
 
 mysqli_set_charset($link, DB_CHARSET);
 
+/**
+ * Очищает данные формы.
+ *
+ * @param mysqli $link Соединение с БД.
+ * @param string $data Входные данные.
+ * @return string Очищенные данные.
+ */
 function cleanInput(mysqli $link, string $data): string
 {
     $data = trim($data);
@@ -18,8 +24,8 @@ function cleanInput(mysqli $link, string $data): string
     return mysqli_real_escape_string($link, $data);
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name  = cleanInput($link, $_POST['name'] ?? '');
     $email = cleanInput($link, $_POST['email'] ?? '');
     $msg   = cleanInput($link, $_POST['msg'] ?? '');
@@ -32,13 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 
-/* ЗАДАНИЕ 3 */
 if (isset($_GET['del'])) {
     $delId = (int) $_GET['del'];
 
     if ($delId > 0) {
         $queryDelete = "DELETE FROM msgs WHERE id = $delId";
         mysqli_query($link, $queryDelete);
+        
         header('Location: ' . $_SERVER['PHP_SELF']);
         exit;
     }
@@ -48,8 +54,6 @@ if (isset($_GET['del'])) {
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Гостевая книга</title>
 </head>
 <body>
@@ -58,17 +62,18 @@ if (isset($_GET['del'])) {
 
 <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
     Ваше имя:<br>
-    <input type="text" name="name"><br>
+    <input type="text" name="name" required><br>
     Ваш E-mail:<br>
-    <input type="email" name="email"><br>
+    <input type="email" name="email" required><br>
     Сообщение:<br>
-    <textarea name="msg" cols="50" rows="5"></textarea><br>
+    <textarea name="msg" cols="50" rows="5" required></textarea><br>
     <br>
     <input type="submit" value="Добавить!">
 </form>
 
+<hr>
+
 <?php
-/* ЗАДАНИЕ 2 */
 $querySelect = "SELECT * FROM msgs ORDER BY id DESC";
 $result = mysqli_query($link, $querySelect);
 
@@ -80,7 +85,6 @@ if ($result) {
         echo "<div style='border:1px solid #ccc; margin:10px 0; padding:10px;'>";
         echo "<strong>" . $row['name'] . "</strong> (" . $row['email'] . ")<br>";
         echo "<p>" . $row['msg'] . "</p>";
-        
         echo "<a href='?del=" . $row['id'] . "' onclick=\"return confirm('Удалить сообщение?');\">Удалить</a>";
         echo "</div>";
     }
