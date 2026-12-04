@@ -53,5 +53,12 @@
         <li><a href="lab5/upload.php">2. Загрузка файлов (upload.php)</a></li>
         <li><a href="lab5/upload/index.php">3. Галерея загруженных изображений</a></li>
 	</ul>
+	<h2>Лабораторная работа №5</h2>
+	<ul>
+		<li><a href="lab6/cookie.php">1. Счетчик посещений на Cookie (cookie.php)</a></li>
+        <li><a href="lab6/session/page1.php">2. Сессии (Страница 1)</a></li>
+        <li><a href="lab6/session/page2.php">3. Сессии (Страница 2)</a></li>
+        <li><a href="lab6/session/page3.php">4. Сессии (Страница 3)</a></li>
+	</ul>
 </body>
 </html>
