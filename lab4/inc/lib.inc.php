@@ -2,39 +2,42 @@
 declare(strict_types=1);
 
 /**
- * Функция для отрисовки таблицы умножения.
+ * Выводит таблицу умножения.
+ *
+ * @param int    $cols  Количество колонок
+ * @param int    $rows  Количество строк
+ * @param string $color Цвет заголовков (первая строка/столбец)
+ * @return void
  */
-function getTable(int $cols = 10, int $rows = 10, string $color = 'yellow'): int
+function drawTable(int $cols = 5, int $rows = 5, string $color = '#ff0000'): void
 {
-	static $count = 0;
-	$count++;
-	
-	echo "<table>";
-	for ($r = 1; $r <= $rows; $r++) {
-		echo "<tr>";
-		for ($c = 1; $c <= $cols; $c++) {
-			if ($r == 1 || $c == 1) {
-				echo "<th style='background-color: $color;'>" . ($r * $c) . "</th>";
+	echo '<table>';
+	for ($tr = 1; $tr <= $rows; $tr++) {
+		echo '<tr>';
+		for ($td = 1; $td <= $cols; $td++) {
+			if ($tr == 1 || $td == 1) {
+				echo '<th style="background-color: ' . htmlspecialchars($color, ENT_QUOTES, 'UTF-8') . ';">' . ($tr * $td) . '</th>';
 			} else {
-				echo "<td>" . ($r * $c) . "</td>";
+				echo '<td>' . ($tr * $td) . '</td>';
 			}
 		}
-		echo "</tr>";
+		echo '</tr>';
 	}
-	echo "</table><br>";
-	
-	return $count;
+	echo '</table>';
 }
 
 /**
- * Функция для отрисовки навигационного меню.
+ * Выводит список ссылок навигации.
+ *
+ * @param array<string, string> $items Ассоциативный массив «ссылка => подпись»
+ * @return void
  */
-function getMenu(array $menu, bool $vertical = true): void
+function getMenu(array $items = []): void
 {
-	$class = $vertical ? 'menu' : 'menu horizontal';
-	echo "<ul class='" . $class . "'>";
-	foreach ($menu as $item) {
-		echo "<li><a href='" . $item['href'] . "'>" . $item['link'] . "</a></li>";
+	echo '<ul>';
+	foreach ($items as $link => $title) {
+		echo '<li><a href="' . htmlspecialchars($link, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</a></li>';
 	}
-	echo "</ul>";
+	echo '</ul>';
 }
+?>
