@@ -1,4 +1,2 @@
-<nav>
-	<h2>Навигация по сайту</h2>
-	<?php getMenu($leftMenu); ?>
-</nav>
+<h2>Навигация по сайту</h2>
+<?php getMenu($leftMenu); ?>
