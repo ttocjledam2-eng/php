@@ -47,5 +47,11 @@
 		<li><a href="lab4/index.php">Макет школьного сайта (GET/POST)</a></li>
 		<li><a href="lab4/calculator.php">Онлайн-калькулятор (calculator.php)</a></li>
 	</ul>
+	<h2>Лабораторная работа №5</h2>
+	<ul>
+		<li><a href="lab5/file.php">1. Гостевая книга (file.php)</a></li>
+        <li><a href="lab5/upload.php">2. Загрузка файлов (upload.php)</a></li>
+        <li><a href="lab5/upload/index.php">3. Галерея загруженных изображений</a></li>
+	</ul>
 </body>
 </html>
