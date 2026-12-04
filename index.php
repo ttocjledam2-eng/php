@@ -66,7 +66,7 @@
 	</ul>
 	<h2>Лабораторная работа №8</h2>
     <ul>
-        <li><a href="lab8/gbook.php" class="lab-link">Гостевая книга (gbook.php)</a></li>
+        <li><a href="lab8/gbook.php">Гостевая книга (MySQL)</a></li>
     </ul>
 </body>
 </html>
