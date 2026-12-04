@@ -16,7 +16,15 @@ spl_autoload_register(function (string $className): void {
 
 use App\Classes\User;
 use App\Classes\SuperUser;
-
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Пользователи</title>
+</head>
+<body>
+<?php
 echo "<h2>Обычные пользователи:</h2>";
 
 $user1 = new User('Кевин', 'kevin2', 'dramaqueen');
@@ -31,15 +39,12 @@ echo "<h2>Супер-пользователь:</h2>";
 
 $superUser = new SuperUser('Таня', 'admin', 'secret', 'Администратор');
 $superUser->showInfo();
-
 ?>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-	<meta charset="UTF-8">
-	<title>Пользователи</title>
-</head>
-<body>
+
 	<p>Конец скрипта. Сейчас сработают деструкторы:</p>
+
+<?php
+unset($user1, $user2, $user3, $superUser);
+?>
 </body>
 </html>
