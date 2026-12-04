@@ -49,9 +49,9 @@
 	</ul>
 	<h2>Лабораторная работа №5</h2>
 	<ul>
-		<li><a href="lab5/file.php">1. Гостевая книга (file.php)</a></li>
-        <li><a href="lab5/upload.php">2. Загрузка файлов (upload.php)</a></li>
-        <li><a href="lab5/upload/index.php">3. Галерея загруженных изображений</a></li>
+		<li><a href="lab5/file.php">Гостевая книга (file.php)</a></li>
+        <li><a href="lab5/upload.php">Загрузка файлов (upload.php)</a></li>
+        <li><a href="lab5/upload/index.php">Галерея загруженных изображений</a></li>
 	</ul>
 	<h2>Лабораторная работа №6</h2>
 	<ul>
@@ -64,5 +64,9 @@
 	<ul>
 		<li><a href="lab7/users.php">Классы User и SuperUser (users.php)</a></li>
 	</ul>
+	<h2>Лабораторная работа №8</h2>
+    <ul>
+        <li><a href="lab8/gbook.php" class="lab-link">Гостевая книга (gbook.php)</a></li>
+    </ul>
 </body>
 </html>
